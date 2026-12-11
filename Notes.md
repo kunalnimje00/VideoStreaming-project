@@ -27,3 +27,17 @@ used in schema for pagination here for video history
 
 # ##################################
 like all routes need to check
+
+
+#  BACKEND
+npm create vite@latest frontend 
+
+# cd frontend
+npm install react-router-dom
+npm install @reduxjs/toolkit react-redux
+npm install axios
+npm install react-hot-toast
+npm install lucide-react
+npm install react-hook-form
+
+npm install tailwindcss @tailwindcss/vite
