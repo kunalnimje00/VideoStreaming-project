@@ -12,8 +12,8 @@ function Header() {
         <nav className='flex flex-wrap items-center gap-y-2 py-3'>
           <Link to='/' className='mr-4 flex items-center'>
             <Logo/>
+            <span>NexStream</span>
           </Link>
-          
         </nav>
       </Container>
     </header>
