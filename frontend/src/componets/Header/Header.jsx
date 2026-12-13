@@ -1,19 +1,19 @@
-import React from 'react'
-import { Logo, Container} from "../index"
-import { Link, NavLink } from "react-router-dom";
-import { useSelector } from "react-redux";
+import { Logo, Container} from "../index";
+import { Link } from "react-router-dom";
+import UserMenu from "./UserMenu";
+
 
 function Header() {
   
-  
   return (
-    <header className='sticky top-0 z-50 border-slate-200 bg-white/90 backdrop-blur'>
+    <header className='sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur'>
       <Container>
-        <nav className='flex flex-wrap items-center gap-y-2 py-3'>
-          <Link to='/' className='mr-4 flex items-center'>
+        <nav className='flex justify-between items-center py-3'>
+          <Link to='/'  className="flex items-center gap-2">
             <Logo/>
-            <span>NexStream</span>
+            <span className="text-xl font-bold text-indigo-600">NexStream</span>
           </Link>
+          <UserMenu/>
         </nav>
       </Container>
     </header>
