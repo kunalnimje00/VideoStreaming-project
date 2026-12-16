@@ -1,5 +1,5 @@
 import useAuth from "../../hooks/useAuth";
-import Avatar from "../common/Avatar"
+import Avatar from "../Common/index"
 import LogoutBtn from "./LogoutBtn";
 import { UserRound } from "lucide-react";
 import { useState } from "react";
