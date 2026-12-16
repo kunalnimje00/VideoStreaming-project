@@ -8,5 +8,5 @@ const api = axios.create({
     },
     timeout:10000
 });
-
+// console.log("API Base URL:", api.defaults.baseURL);
 export default api;

@@ -3,8 +3,11 @@ import { createBrowserRouter } from "react-router-dom";
 import App from './App'
 import ProtectedRoutes from "./componets/Auth/ProtectedRoutes"
 import GuestRoutes from "./componets/Auth/GuestRoutes"
-import Home from "./pages/Home";
 
+import Home from "./pages/Home";
+import Channel from "./pages/Channel";
+import WatchVideo from "./pages/WatchVideo"
+ 
 import Login from "./componets/Auth/Login"
 import Signup from "./componets/Auth/Signup"
 
@@ -28,7 +31,14 @@ const router = createBrowserRouter([
             {
                 element:<ProtectedRoutes/>,
                 children:[
-                    
+                    {
+                        path: "watch/:videoId",
+                        element: <WatchVideo />
+                    },
+                    {
+                        path: "channel/:username",
+                        element: <Channel />
+                    },
                 ]
             },
             

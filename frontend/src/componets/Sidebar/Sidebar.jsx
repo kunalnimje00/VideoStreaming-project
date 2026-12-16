@@ -39,7 +39,7 @@ function Sidebar() {
                 {isOpen ? <X size={24}/> : <Menu size={24}/>}
             </button>
         
-            {isOpen (
+            {isOpen && (
                 <div className="absolute left-0 top-full mt-2 w-56 rounded-lg border bg-white p-2 shadow-lg">
                     {
                         <>

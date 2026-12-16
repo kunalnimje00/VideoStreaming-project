@@ -4,10 +4,9 @@ import {useForm} from "react-hook-form"
 import {useDispatch} from "react-redux"
 
 import { login as loginAction} from "../../store/authslice"
-import { Button,Input,Loader} from '../Common/index'
-import { loginUser,getCurrentUser } from "../../api/userService";
-import {Logo} from "../Logo"
-import { response } from "express";
+import { Button,Input } from '../Common/index'
+import userService from "../../api/userService";
+import Logo from "../Logo"
 
 
 function Login(){
@@ -22,10 +21,11 @@ function Login(){
         setError("")
         setLoading(true)
             try {
-                const session = await loginUser(data);
+                const session = await userService.loginUser(data);
                 if(session){
-                    const userData = await getCurrentUser();
-                    if(userData) dispatch(loginAction({userData:response.data}));
+                    const userData = session.data?.user;
+                    if(userData) dispatch(loginAction({ userData }));
+
                     navigate("/")
                 }
             } catch (error) {
@@ -36,18 +36,18 @@ function Login(){
             }
     }
     return (
-        <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-slate-950 px-4 py-12">
+        <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-slate-950 px-4 py-8">
             <div className="absolute -left-32 -top-32 h-96 w-96 rounded-full bg-indigo-600/20 blur-3xl" />
             <div className="absolute -bottom-32 -right-32 h-96 w-96 rounded-full bg-purple-600/20 blur-3xl" />
-            <div className="relative z-10 w-full max-w-md rounded-2xl border border-white/10 bg-white p-8 shadow-2xl sm:p-10">
-                <div className="mb-8 flex justify-center">
-                    <Logo />
+            <div className="relative z-10 w-full max-w-md rounded-2xl border border-white/10 bg-white p-6 shadow-2xl sm:p-8">
+                <div className=" flex justify-center">
+                    <Logo width="100px"/>
                 </div>
-                <div className="mb-8 text-center">
+                <div className="mb-5 text-center">
                     <h2 className="text-3xl font-bold tracking-tight text-slate-900">
                         Welcome Back
                     </h2>
-                    <p className="mt-2 text-sm text-slate-500">
+                    <p className="mt-1 text-sm text-slate-500">
                         Sign in to continue watching your favourite videos.
                     </p>
                 </div>
@@ -57,7 +57,6 @@ function Login(){
                     </div>
                 )}
 
-                {/* Form */}
                 <form onSubmit={handleSubmit(loginHandler)} className="space-y-5">
 
                     <Input
@@ -79,14 +78,14 @@ function Login(){
                     />
                     <Button
                         type="submit"
-                        className="mt-3 w-full rounded-lg bg-indigo-600 py-3 font-semibold text-white shadow-lg shadow-indigo-600/20 transition-all duration-200 hover:bg-indigo-700 hover:shadow-indigo-600/30 disabled:cursor-not-allowed disabled:opacity-60"
+                        className="mt-1 w-full rounded-lg bg-indigo-600 py-3 font-semibold text-white shadow-lg shadow-indigo-600/20 transition-all duration-200 hover:bg-indigo-700 hover:shadow-indigo-600/30 disabled:cursor-not-allowed disabled:opacity-60"
                         disabled={loading}
                     >
                         {loading ? "Signing in..." : "Sign In"}
                     </Button>
 
                 </form>
-                <div className="mt-8 border-t border-slate-100 pt-6 text-center">
+                <div className="mt-6 border-t border-slate-100 pt-4 text-center">
                     <p className="text-sm text-slate-500">
                         Don't have an account?{" "}
                         <Link
@@ -97,7 +96,7 @@ function Login(){
                         </Link>
                     </p>
                 </div>
-                <p className="mt-6 text-center text-xs text-slate-400">
+                <p className="mt-4 text-center text-xs text-slate-400">
                     © 2026 NexStream. All rights reserved.
                 </p>
             </div>

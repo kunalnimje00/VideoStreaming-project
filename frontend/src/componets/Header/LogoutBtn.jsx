@@ -1,13 +1,13 @@
 import { useDispatch } from 'react-redux'
 import { logout as logoutAction } from '../../store/authslice'
-import authService from '../../api/userService'
+import userService from '../../api/userService'
 
 function LogoutBtn() {
   const dispatch = useDispatch()
 
   const logoutHandler = async ()=>{
     try {
-        await authService.logout()
+        await userService.logoutUser()
         dispatch(logoutAction())
     } catch (error) {
         console.log("Logout failed:", error)

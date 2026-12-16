@@ -13,6 +13,7 @@ const userService = {
     loginUser: async(formData) =>{
         try {
             const {data} = await api.post(`/users/login`,formData);
+            // console.log(data);
             return data;
         } catch (error) {
             console.log("Axios error: ",error);

@@ -5,7 +5,7 @@ import { RouterProvider } from "react-router-dom"
 
 import './index.css'
 import store from "./store/store.js"
-import router from "./router/router"
+import router from "./router.jsx"
 
 createRoot(document.getElementById('root')).render(
     <StrictMode>

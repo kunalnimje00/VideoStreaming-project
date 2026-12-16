@@ -1,5 +1,5 @@
 import useAuth from "../../hooks/useAuth";
-import Avatar from "../Common/index"
+import {Avatar} from "../Common"
 import LogoutBtn from "./LogoutBtn";
 import { UserRound } from "lucide-react";
 import { useState } from "react";
@@ -14,7 +14,7 @@ function UserMenu() {
     return(
         <div className="relative">
             <button 
-                onClick={()=>authStatus && setIsOpen(true)}
+                onClick={() => setIsOpen(prev => !prev)}
             >
                 {authStatus ? (
                     <Avatar src={userData?.avatar} alt="User Avatar"/>
@@ -24,7 +24,7 @@ function UserMenu() {
                     </div>
                 )}
             </button>
-            {authStatus && isOpen (
+            {isOpen && (
                 <div className="absolute right-0 mt-2 w-48 rounded-lg border bg-white p-2 shadow-lg">
                     {authStatus ? (
                         <>
