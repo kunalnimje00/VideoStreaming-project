@@ -364,3 +364,9 @@ Do not assume an endpoint supports a feature just because the frontend needs it.
 - Do not copy the old MegaBlog Appwrite integration into this project. Use Axios to communicate with the Express backend.
 - Keep backend secrets in `backend/.env`. Only expose non-secret frontend configuration through `frontend/.env` variables prefixed with `VITE_`.
 - You can create the folders and files gradually as each roadmap phase begins.
+
+
+Primary:       #284B63
+Secondary:     #6B9080
+Light Accent:  #B8DBD9
+Background:    #F8FAFC
