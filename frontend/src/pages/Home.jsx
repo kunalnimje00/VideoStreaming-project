@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import VideoGrid from "../componets/Video/VideoGrid"
 import videoService from "../api/videoService";
-import Loader from '../componets/Common/Loader'
+import Loader from '../componets/common/Loader'
 
 function Home() {
     const [videos, setVideos] = useState([]);

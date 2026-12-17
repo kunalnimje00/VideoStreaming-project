@@ -1,5 +1,5 @@
 
-import { Avatar } from "../Common";
+import { Avatar } from "../common";
 import { Link } from "react-router-dom";
 
 function getDaysSince(createdDate) {

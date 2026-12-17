@@ -5,7 +5,7 @@ import { Outlet } from "react-router-dom";
 import Header from "./componets/Header/Header"
 import { login, logout } from "./store/authslice"
 import userService from './api/userService';
-import Loader from "./componets/Common/Loader";
+import Loader from "./componets/common/Loader";
 
 
 function App() {

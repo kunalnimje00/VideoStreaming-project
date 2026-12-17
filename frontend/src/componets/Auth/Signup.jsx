@@ -4,9 +4,9 @@ import { Link, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { useForm } from "react-hook-form";
 
-import { login as loginAction } from "../../store/authSlice";
+import { login as loginAction } from "../../store/authslice";
 import Logo from "../Logo";
-import { Button, Input } from "../Common/index";
+import { Button, Input } from "../common/index";
 import userService from "../../api/userService";
 
 function Signup() {

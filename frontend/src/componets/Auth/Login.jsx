@@ -4,7 +4,7 @@ import { useForm } from "react-hook-form";
 import { useDispatch } from "react-redux";
 
 import { login as loginAction } from "../../store/authslice";
-import { Button, Input } from "../Common/index";
+import { Button, Input } from "../common/index";
 import userService from "../../api/userService";
 import Logo from "../Logo";
 
