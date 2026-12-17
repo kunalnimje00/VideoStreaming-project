@@ -25,7 +25,7 @@ function Login() {
         const userData = session.data?.user;
         if (userData) dispatch(loginAction({ userData }));
 
-        navigate("/");
+        navigate("/", { replace: true });
       }
     } catch (error) {
       setError(

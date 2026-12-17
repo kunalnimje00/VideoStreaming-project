@@ -45,7 +45,7 @@ const deleteFromCloudinary = async (url, resourceType = "image") => {
 const getAllVideos = asyncHandler(async (req, res) => {
     const { page = 1, limit = 10, query, sortBy, sortType, userId } = req.query
     // TODO: get all videos based on query, sort, pagination
-    const filter = {};
+    const filter = { isPublished: true };
     if (query) {
         filter.$or = [
             { title: { $regex: query, $options: "i" } },
@@ -66,6 +66,7 @@ const getAllVideos = asyncHandler(async (req, res) => {
     const pageNumber = Math.max(1, Number(page));
     const limitNumber = Math.max(1, Number(limit));
     const videos = await Video.find(filter)
+        .populate("owner", "username avatar")
         .sort(sort)
         .skip((pageNumber - 1) * limitNumber)
         .limit(limitNumber);
@@ -128,7 +129,10 @@ const getVideoById = asyncHandler(async (req, res) => {
     if(!isValidObjectId(videoId)){
         throw new ApiError(400, "invalid video id")
     }
-    const video = await Video.findById(videoId).populate("owner", "username avatar")
+    const video = await Video.findOne({
+        _id: videoId,
+        isPublished: true
+    }).populate("owner", "username avatar")
     if(!video){
         throw new ApiError(404, "Video not found")
     }

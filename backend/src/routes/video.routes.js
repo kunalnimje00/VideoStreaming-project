@@ -6,7 +6,7 @@ import { verifyJWT } from "../middlewares/auth.middleware.js";
 
 const router = Router();
 
-router.route("/").get(verifyJWT,getAllVideos)
+router.route("/").get(getAllVideos)
 router.route("/publish").post(
     upload.fields([
         {
@@ -19,7 +19,7 @@ router.route("/publish").post(
         }
     ]),verifyJWT,publishAVideo
 )
-router.route("/getById/:videoId").get(verifyJWT,getVideoById)
+router.route("/getById/:videoId").get(getVideoById)
 router.route("/update/:videoId").patch(
     upload.fields([
         {

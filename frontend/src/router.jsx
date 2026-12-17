@@ -18,8 +18,16 @@ const router = createBrowserRouter([
         element:<App/>,
         children:[
             {
-                index:true,
-                element:<Home/>
+                index: true,
+                element: <Home />
+            },
+            {
+                path: "home",
+                element: <Home />
+            },
+            {
+                path: "watch/:videoId",
+                element: <WatchVideo />
             },
             {
                 element:<GuestRoutes/>,
@@ -31,10 +39,6 @@ const router = createBrowserRouter([
             {
                 element:<ProtectedRoutes/>,
                 children:[
-                    {
-                        path: "watch/:videoId",
-                        element: <WatchVideo />
-                    },
                     {
                         path: "channel/:username",
                         element: <Channel />
